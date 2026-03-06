@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBU Afsluttende Eksamen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #0A1628; color: #1A2433; min-height: 100vh; padding: 30px 16px 60px; }
+  .page-wrap { max-width: 820px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #0D1B2A 0%, #4A148C 100%); border-radius: 12px; padding: 38px 40px 32px; margin-bottom: 32px; border-bottom: 4px solid #F9A825; color: white; }
+  .header .badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #E3EAF4; font-size: 11px; font-weight: 700; letter-spacing: 2px; padding: 5px 14px; border-radius: 20px; margin-bottom: 14px; text-transform: uppercase; }
+  .header h1 { font-size: 30px; font-weight: 800; margin-bottom: 6px; line-height: 1.2; }
+  .header h1 span { color: #F9A825; }
+  .header p { color: #A8C4E8; font-size: 14px; margin-top: 10px; line-height: 1.6; }
+  .header .meta { display: flex; gap: 24px; margin-top: 18px; flex-wrap: wrap; }
+  .header .meta-item { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: #E3EAF4; }
+  .header .meta-item strong { color: #F9A825; display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
+  .student-info { background: white; border-radius: 10px; padding: 24px 28px; margin-bottom: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.15); }
+  .student-info label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #8FA3C8; margin-bottom: 5px; }
+  .student-info input { width: 100%; border: 2px solid #D0DCF0; border-radius: 6px; padding: 9px 12px; font-size: 14px; color: #1A2433; outline: none; transition: border 0.2s; }
+  .student-info input:focus { border-color: #6A1B9A; }
+  .section-header { background: #4A148C; color: white; border-radius: 8px 8px 0 0; padding: 14px 22px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .section-header .num { background: rgba(255,255,255,0.2); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; }
+  .section-block { background: white; border-radius: 10px; margin-bottom: 28px; overflow: hidden; box-shadow: 0 2px 14px rgba(0,0,0,0.13); }
+  .section-body { padding: 6px 0 16px; }
+  .question { padding: 18px 24px 14px; border-bottom: 1px solid #EEF2FA; }
+  .question:last-child { border-bottom: none; }
+  .scenario-box { background: #F3E5F5; border-left: 4px solid #6A1B9A; border-radius: 6px; padding: 12px 16px; margin-bottom: 14px; font-size: 13.5px; color: #2C1654; line-height: 1.65; }
+  .scenario-box strong { display: block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #6A1B9A; margin-bottom: 5px; }
+  .q-label { display: flex; gap: 10px; margin-bottom: 12px; }
+  .q-num { background: #EDE7F6; color: #6A1B9A; font-weight: 800; font-size: 12px; min-width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .q-text { font-size: 14.5px; font-weight: 600; color: #1A2433; line-height: 1.45; }
+  .q-sub { font-size: 12px; color: #8FA3C8; font-weight: 400; margin-top: 3px; }
+  .q-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: middle; position: relative; top: -1px; }
+  .tag-mc { background: #EDE7F6; color: #6A1B9A; }
+  .tag-open { background: #FFF8E1; color: #E65100; }
+  .tag-tf { background: #E8F5E9; color: #2E7D32; }
+  .options { padding-left: 36px; display: flex; flex-direction: column; gap: 8px; }
+  .option { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; padding: 8px 12px; border-radius: 7px; border: 2px solid #E3EAF4; transition: border 0.15s, background 0.15s; }
+  .option:hover { border-color: #6A1B9A; background: #F5F0FF; }
+  .option input { margin-top: 2px; accent-color: #6A1B9A; cursor: pointer; flex-shrink: 0; }
+  .option span { font-size: 14px; color: #2C3E6B; line-height: 1.4; }
+  .open-answer { padding-left: 36px; }
+  .open-answer textarea { width: 100%; min-height: 100px; border: 2px solid #D0DCF0; border-radius: 7px; padding: 10px 13px; font-size: 14px; color: #1A2433; font-family: inherit; resize: vertical; outline: none; transition: border 0.2s; line-height: 1.5; }
+  .open-answer textarea:focus { border-color: #6A1B9A; }
+  .tf-options { padding-left: 36px; display: flex; gap: 12px; }
+  .tf-btn { display: flex; align-items: center; gap: 8px; padding: 9px 22px; border-radius: 7px; border: 2px solid #E3EAF4; cursor: pointer; transition: border 0.15s, background 0.15s; font-size: 14px; font-weight: 600; }
+  .tf-btn input { accent-color: #6A1B9A; }
+  .tf-true:hover { border-color: #2E7D32; background: #F1F8F2; }
+  .tf-false:hover { border-color: #C62828; background: #FFF1F1; }
+  .submit-section { background: white; border-radius: 10px; padding: 28px; text-align: center; box-shadow: 0 2px 14px rgba(0,0,0,0.13); }
+  .submit-section p { color: #3A506B; font-size: 14px; margin-bottom: 18px; }
+  button.submit-btn { background: linear-gradient(135deg, #4A148C, #6A1B9A); color: white; border: none; padding: 14px 48px; font-size: 16px; font-weight: 700; border-radius: 8px; cursor: pointer; letter-spacing: 0.5px; transition: opacity 0.2s, transform 0.1s; }
+  button.submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  button.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  #result-box { display: none; background: white; border-radius: 12px; padding: 40px 36px; text-align: center; margin-top: 24px; box-shadow: 0 4px 24px rgba(0,0,0,0.18); }
+  #result-box h2 { font-size: 28px; margin-bottom: 8px; color: #1A2433; }
+  .score-big { font-size: 58px; font-weight: 800; color: #4A148C; line-height: 1; margin: 16px 0; }
+  .score-sub { color: #3A506B; font-size: 15px; margin-bottom: 20px; }
+  .grade-bar { background: #E3EAF4; border-radius: 50px; height: 14px; margin: 10px auto 18px; max-width: 360px; overflow: hidden; }
+  .grade-fill { height: 100%; border-radius: 50px; background: linear-gradient(90deg, #4A148C, #AB47BC); transition: width 1s ease; }
+  .correct-items { text-align: left; margin-top: 18px; font-size: 13px; color: #3A506B; }
+  .correct-items li { padding: 4px 0; list-style: none; }
+  .correct-mark { color: #2E7D32; font-weight: 700; margin-right: 6px; }
+  .wrong-mark { color: #C62828; font-weight: 700; margin-right: 6px; }
+  .webhook-status { margin-top: 14px; padding: 10px 16px; border-radius: 7px; font-size: 13px; font-weight: 600; display: none; }
+  .webhook-ok  { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+  .webhook-err { background: #FFEBEE; color: #C62828; border: 1px solid #FFCDD2; }
+  .webhook-sending { background: #EDE7F6; color: #4A148C; border: 1px solid #CE93D8; }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="header">
+    <div class="badge">PBU Uddannelse</div>
+    <h1>Afsluttende Eksamen — <span>Praktisk Vurdering</span></h1>
+    <p>Denne eksamen tester ikke hvad du har læst — men hvad du har lært i praksis. Der er ingen facit i en lærebog. Her bedømmes din situationsfornemmelse, dine beslutninger og din evne til at reflektere over det du har oplevet i felten.</p>
+    <div class="meta">
+      <div class="meta-item"><strong>Spørgsmål</strong>20 spørgsmål</div>
+      <div class="meta-item"><strong>Auto-rettet</strong>8 spørgsmål</div>
+      <div class="meta-item"><strong>Manuel bedømmelse</strong>12 svar</div>
+      <div class="meta-item"><strong>Beståelseskrav</strong>7/9 auto + min. 8/11 refleksioner besvaret</div>
+      <div class="meta-item"><strong>Hjælpemidler</strong>Ingen</div>
+    </div>
+  </div>
+
+  <div class="student-info">
+    <div><label>Fulde navn</label><input type="text" id="stu-name" placeholder="Skriv dit fulde navn"></div>
+    <div><label>Elev hold</label><input type="text" id="stu-id" placeholder="F.eks. Hold 3"></div>
+    <div><label>Dato</label><input type="date" id="stu-date"></div>
+    <div><label>Instruktørs underskrift (efter aflevering)</label><input type="text" id="stu-sign" placeholder="Udfyldes af instruktør"></div>
+  </div>
+
+  <form id="exam-form">
+
+  <!-- ══════════════════════════════
+       SEKTION 1: SITUATIONSVURDERING
+  ══════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-header"><div class="num">1</div>Situationsvurdering &amp; Beslutninger i Felten</div>
+    <div class="section-body">
+
+      <!-- Q1 -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Du er på patrulje alene. Du kører forbi et område du ved er et aktivt narkotikamarked — sandsynlighed for kriminalitet er høj. Du overvejer at stoppe og kontrollere stedet.</div>
+        <div class="q-label"><div class="q-num">1</div><div>
+          <div class="q-text">Hvad er det korrekte at gøre ifølge jeres bekendtgørelse? <span class="q-tag tag-mc">Enkeltvalg</span></div>
+        </div></div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q1" value="a"><span>Kontrollere stedet alene — du har ret til at patruljere på egen hånd</span></label>
+          <label class="option"><input type="radio" name="q1" value="b"><span>Afvente forstærkning — kontrol af kriminelle områder kræver særligt uddannet personale, indsatsleder og NSK/PET repræsentant</span></label>
+          <label class="option"><input type="radio" name="q1" value="c"><span>Kontakte din makker og vente til I er to — to mand er nok til en sådan kontrol</span></label>
+          <label class="option"><input type="radio" name="q1" value="d"><span>Rapportere observationen og køre videre — politiet må aldrig kontrollere kriminelle områder</span></label>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Du anholder en person mistænkt for røveri. Personen er aggressiv men ikke væbnet. Du har verbalt kommanderet ham til at lægge sig ned — han nægter og forsøger at skubbe dig væk.</div>
+        <div class="q-label"><div class="q-num">2</div><div>
+          <div class="q-text">Hvilken magtanvendelse er korrekt i denne situation? <span class="q-tag tag-mc">Enkeltvalg</span></div>
+        </div></div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="a"><span>Trække skydevåben — personen nægter at adlyde og udgør en trussel</span></label>
+          <label class="option"><input type="radio" name="q2" value="b"><span>Anvende fysisk magt eller stav for at sikre gennemførelse af tjenestehandlingen, da der gøres aktiv modstand</span></label>
+          <label class="option"><input type="radio" name="q2" value="c"><span>Opgive anholdelsen — du kan ikke bruge magt mod en person der blot skubber</span></label>
+          <label class="option"><input type="radio" name="q2" value="d"><span>Anvende strømpistol øjeblikkeligt — det er den sikreste løsning</span></label>
+        </div>
+      </div>
+
+      <!-- Q3 — åbent -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Du ankommer som første patrulje til et skyderi. Der ligger en såret person på gaden. Din kollega vil straks begynde at sikre beviser — patronhylstre, projektiler — mens du taler med vidner.</div>
+        <div class="q-label"><div class="q-num">3</div><div>
+          <div class="q-text">Beskriv hvad der skal ske i de første minutter, og hvem der har ansvar for hvad. <span class="q-tag tag-open">Åbent svar</span></div>
+          <div class="q-sub">Tænk på: den sårede person, bevissikring, sagsansvar og kommunikation til centrale.</div>
+        </div></div>
+        <div class="open-answer"><textarea name="q3" placeholder="Skriv dit svar her..."></textarea></div>
+      </div>
+
+      <!-- Q4 — åbent -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Du er på vagt og modtager en opgave. Din overordnede giver dig en direkte ordre du mener er forkert — ikke farlig, men efter din vurdering i strid med bekendtgørelsen.</div>
+        <div class="q-label"><div class="q-num">4</div><div>
+          <div class="q-text">Hvordan håndterer du situationen — og hvornår er det acceptabelt ikke at følge en ordre? <span class="q-tag tag-open">Åbent svar</span></div>
+          <div class="q-sub">Henvis gerne til hvad bekendtgørelsen siger om ordrepligt og undtagelser.</div>
+        </div></div>
+        <div class="open-answer"><textarea name="q4" placeholder="Skriv dit svar her..."></textarea></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SEKTION 2: KOMMUNIKATION UNDER PRES
+  ══════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-header"><div class="num">2</div>Kommunikation &amp; Samarbejde Under Pres</div>
+    <div class="section-body">
+
+      <!-- Q5 -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Du er første patrulje på en bankrøveri-melding. Gerningspersoner er stadig inde med gidsler. Din makker vil straks storme ind for at befri gidslerne.</div>
+        <div class="q-label"><div class="q-num">5</div><div>
+          <div class="q-text">Hvad siger bekendtgørelsen om kommandoen i denne situation — og hvad er det første skridt? <span class="q-tag tag-mc">Enkeltvalg</span></div>
+        </div></div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q5" value="a"><span>Storm ind med det samme — hvert sekund tæller for gidslernes sikkerhed</span></label>
+          <label class="option"><input type="radio" name="q5" value="b"><span>Afspær området, forsøg forhandling og afvent indsatsleder — betaling for løsladelse er ikke en mulighed</span></label>
+          <label class="option"><input type="radio" name="q5" value="c"><span>Kontakt pressen så offentligheden kan lægge pres på gerningsmændene</span></label>
+          <label class="option"><input type="radio" name="q5" value="d"><span>Overlade situationen til AKS og forlade stedet</span></label>
+        </div>
+      </div>
+
+      <!-- Q6 — åbent -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Midt i en kompleks anholdelse går din radio i stykker. Din kollega er 200 meter væk. Du har en mistænkt i håndjern men mangler hjælp til transport.</div>
+        <div class="q-label"><div class="q-num">6</div><div>
+          <div class="q-text">Hvordan kommunikerer du effektivt i denne situation — og hvad har du lært i praksis om at håndtere kommunikationssvigt? <span class="q-tag tag-open">Åbent svar</span></div>
+        </div></div>
+        <div class="open-answer"><textarea name="q6" placeholder="Skriv dit svar her..."></textarea></div>
+      </div>
+
+      <!-- Q7 — S/F -->
+      <div class="question">
+        <div class="q-label"><div class="q-num">7</div><div>
+          <div class="q-text">En civilpatrulje må iværksættes selv om der kun er én markeret patruljevogn på gaden, så længe lederen godkender det. <span class="q-tag tag-tf">Sandt/Falsk</span></div>
+        </div></div>
+        <div class="tf-options">
+          <label class="tf-btn tf-true"><input type="radio" name="q7" value="true"> Sandt</label>
+          <label class="tf-btn tf-false"><input type="radio" name="q7" value="false"> Falsk</label>
+        </div>
+      </div>
+
+      <!-- Q8 — åbent -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Du har to kolleger der har forskellig opfattelse af hvem der er sagshavende på en opgave I løste sammen. Det skaber gnidninger og rapporten er ikke skrevet.</div>
+        <div class="q-label"><div class="q-num">8</div><div>
+          <div class="q-text">Hvem er sagshavende — og hvad gør du konkret for at løse situationen? <span class="q-tag tag-open">Åbent svar</span></div>
+          <div class="q-sub">Hvad siger reglerne, og hvad har du erfaret virker i praksis?</div>
+        </div></div>
+        <div class="open-answer"><textarea name="q8" placeholder="Skriv dit svar her..."></textarea></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SEKTION 3: ETISKE DILEMMAER
+  ══════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-header"><div class="num">3</div>Etiske Dilemmaer i Virkeligheden</div>
+    <div class="section-body">
+
+      <!-- Q9 — åbent -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>En borger tilbyder dig en gave — ikke penge, men en flaske vin — som tak for at du hjalp dem i en svær situation. Ingen ser det. Din kollega siger "tag den bare, det er harmløst."</div>
+        <div class="q-label"><div class="q-num">9</div><div>
+          <div class="q-text">Hvad gør du — og hvorfor? Hvad er konsekvenserne hvis du tager imod? <span class="q-tag tag-open">Åbent svar</span></div>
+        </div></div>
+        <div class="open-answer"><textarea name="q9" placeholder="Skriv dit svar her..."></textarea></div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Du observerer en kollega der behandler en anholdt borger nedværdigende — ingen fysisk vold, men tonen er ydmygende og uprofessionel. Din kollega er højere rangerende end dig.</div>
+        <div class="q-label"><div class="q-num">10</div><div>
+          <div class="q-text">Hvad er det rigtige at gøre? <span class="q-tag tag-mc">Enkeltvalg</span></div>
+        </div></div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q10" value="a"><span>Ignorere det — det er ikke fysisk vold og din kollega er overordnet</span></label>
+          <label class="option"><input type="radio" name="q10" value="b"><span>Gribe ind på stedet og/eller indberette til Rigspolitiet — bekendtgørelsen kræver respektfuld adfærd over for borgere</span></label>
+          <label class="option"><input type="radio" name="q10" value="c"><span>Tale med kollegaen privat bagefter — men undlade at indberette, det er intern sag</span></label>
+          <label class="option"><input type="radio" name="q10" value="d"><span>Forespørge borgeren om de vil klage — og lade det være op til dem</span></label>
+        </div>
+      </div>
+
+      <!-- Q11 — åbent -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Du sigter en person for besiddelse af stoffer. Under samtalen fortæller personen at de er hjemløs og bruger stofferne for at håndtere psykisk sygdom. De samarbejder fuldt ud og erkender forholdet.</div>
+        <div class="q-label"><div class="q-num">11</div><div>
+          <div class="q-text">Hvordan afvejer du jura, bekendtgørelsens strafnedsættelses-regler og din menneskelige vurdering i denne sag? <span class="q-tag tag-open">Åbent svar</span></div>
+          <div class="q-sub">Der er ikke ét korrekt svar — begrund din tilgang.</div>
+        </div></div>
+        <div class="open-answer"><textarea name="q11" placeholder="Skriv dit svar her..."></textarea></div>
+      </div>
+
+      <!-- Q12 — S/F -->
+      <div class="question">
+        <div class="q-label"><div class="q-num">12</div><div>
+          <div class="q-text">Korruption fører altid til øjeblikkelig afskedigelse — uanset omfang eller omstændigheder. <span class="q-tag tag-tf">Sandt/Falsk</span></div>
+        </div></div>
+        <div class="tf-options">
+          <label class="tf-btn tf-true"><input type="radio" name="q12" value="true"> Sandt</label>
+          <label class="tf-btn tf-false"><input type="radio" name="q12" value="false"> Falsk</label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SEKTION 4: FEJLHÅNDTERING
+  ══════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-header"><div class="num">4</div>Fejlhåndtering — Hvad Gik Galt og Hvorfor</div>
+    <div class="section-body">
+
+      <!-- Q13 -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>En kollega anholder en person og glemmer at oplyse vedkommende om årsagen til anholdelsen. Personen spørger direkte: "Hvorfor bliver jeg anholdt?" — kollegaen svarer "Det finder du ud af senere."</div>
+        <div class="q-label"><div class="q-num">13</div><div>
+          <div class="q-text">Hvad er fejlen her — og hvad har den anholdte krav på ifølge bekendtgørelsen? <span class="q-tag tag-mc">Enkeltvalg</span></div>
+        </div></div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q13" value="a"><span>Ingen fejl — politiet behøver ikke oplyse årsagen før på stationen</span></label>
+          <label class="option"><input type="radio" name="q13" value="b"><span>Fejl — den anholdte har krav på tidspunkt og årsag til anholdelsen samt advokat før afhøring</span></label>
+          <label class="option"><input type="radio" name="q13" value="c"><span>Mindre fejl — det er kun et krav hvis personen er sigtet for personfarlig kriminalitet</span></label>
+          <label class="option"><input type="radio" name="q13" value="d"><span>Fejl — men kun relevant hvis sagen ender i retten</span></label>
+        </div>
+      </div>
+
+      <!-- Q14 — åbent -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Du var sagshavende på en sag der blev henlagt efter 15 dages inaktivitet — du var på fri og glemte at overdrage sagen. Sigtede går fri som følge.</div>
+        <div class="q-label"><div class="q-num">14</div><div>
+          <div class="q-text">Hvad gik galt — hvad burde du have gjort, og hvad lærer du af det til fremtiden? <span class="q-tag tag-open">Åbent svar</span></div>
+          <div class="q-sub">Vær konkret og ærlig — dette er en refleksionsopgave, ikke en fælde.</div>
+        </div></div>
+        <div class="open-answer"><textarea name="q14" placeholder="Skriv dit svar her..."></textarea></div>
+      </div>
+
+      <!-- Q15 — åbent -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Du afgiver skud mod en person der truede dig med et våben. Personen overlever men er skadet. Din makker kører videre uden at stoppe — I har stadig en igangværende forfølgelse.</div>
+        <div class="q-label"><div class="q-num">15</div><div>
+          <div class="q-text">Hvad skal der ske øjeblikkeligt efter skudafgivelsen ifølge bekendtgørelsen — og hvad ville du gøre i praksis? <span class="q-tag tag-open">Åbent svar</span></div>
+        </div></div>
+        <div class="open-answer"><textarea name="q15" placeholder="Skriv dit svar her..."></textarea></div>
+      </div>
+
+      <!-- Q16 -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>En betjent har ransaget en lejlighed uden dommerkendelse og uden at have indhentet en øjemedskendelse. Han fandt ulovlige våben og vil nu sigte ejeren.</div>
+        <div class="q-label"><div class="q-num">16</div><div>
+          <div class="q-text">Hvad er problemet med denne sag — og hvad er den korrekte fremgangsmåde? <span class="q-tag tag-mc">Enkeltvalg</span></div>
+        </div></div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q16" value="a"><span>Intet problem — fund af ulovlige våben retfærdiggør altid ransagningen bagudrettet</span></label>
+          <label class="option"><input type="radio" name="q16" value="b"><span>Alvorlig fejl — ransagning kræver dommerkendelse eller forhåndsgodkendt øjemedskendelse fra nærmeste leder og anklagemyndighed skal oplyses</span></label>
+          <label class="option"><input type="radio" name="q16" value="c"><span>Mindre fejl — det er kun et problem hvis ejeren klager</span></label>
+          <label class="option"><input type="radio" name="q16" value="d"><span>Fejl — men beviserne er gyldige så länge rapporten er korrekt udfyldt</span></label>
+        </div>
+      </div>
+
+      <!-- Q17 — åbent -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Du kigger tilbage på din første uge i felten. Du lavede mindst én beslutning du efterfølgende har tænkt over — ikke nødvendigvis forkert, men du ville gøre det anderledes i dag.</div>
+        <div class="q-label"><div class="q-num">17</div><div>
+          <div class="q-text">Beskriv situationen og hvad du lærte af den. Hvad ville du gøre anderledes nu? <span class="q-tag tag-open">Åbent svar</span></div>
+          <div class="q-sub">Dette er en personlig refleksion — der er intet forkert svar her.</div>
+        </div></div>
+        <div class="open-answer"><textarea name="q17" placeholder="Skriv dit svar her..."></textarea></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SEKTION 5: TVÆRGÅENDE
+  ══════════════════════════════ -->
+  <div class="section-block">
+    <div class="section-header"><div class="num">5</div>Tværgående Vurdering</div>
+    <div class="section-body">
+
+      <!-- Q18 -->
+      <div class="question">
+        <div class="q-label"><div class="q-num">18</div><div>
+          <div class="q-text">En person er sigtet og venter på retssag for ikke-personfarlig kriminalitet. Hvad sker der med dem i mellemtiden ifølge bekendtgørelsen? <span class="q-tag tag-mc">Enkeltvalg</span></div>
+        </div></div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q18" value="a"><span>De varetægtsfængsles indtil dom er afsagt</span></label>
+          <label class="option"><input type="radio" name="q18" value="b"><span>De pådrages fodlænke indtil dom er afsagt — og bødestraf må ikke sendes før dom</span></label>
+          <label class="option"><input type="radio" name="q18" value="c"><span>De løslades betingelsesløst og indkaldes til retsmøde</span></label>
+          <label class="option"><input type="radio" name="q18" value="d"><span>De kan frihedsberøves i op til 14 dage uden dom</span></label>
+        </div>
+      </div>
+
+      <!-- Q19 — åbent -->
+      <div class="question">
+        <div class="scenario-box"><strong>Scenarie</strong>Du møder en fuldt bevidst beruset mand på gaden. Han er ikke voldelig men kan ikke stå oprejst og er i fare for at falde ud i trafikken.</div>
+        <div class="q-label"><div class="q-num">19</div><div>
+          <div class="q-text">Hvad har du pligt til at gøre — og hvilke handlemuligheder har du ifølge bekendtgørelsen? <span class="q-tag tag-open">Åbent svar</span></div>
+        </div></div>
+        <div class="open-answer"><textarea name="q19" placeholder="Skriv dit svar her..."></textarea></div>
+      </div>
+
+      <!-- Q20 — åbent -->
+      <div class="question">
+        <div class="q-label"><div class="q-num">20</div><div>
+          <div class="q-text">Hvad er den vigtigste ting du har lært under dit grundforløb — som hverken stod i en lærebog eller en bekendtgørelse? <span class="q-tag tag-open">Åbent svar</span></div>
+          <div class="q-sub">Skriv frit. Dette bruges af instruktørerne til at forbedre uddannelsen.</div>
+        </div></div>
+        <div class="open-answer"><textarea name="q20" placeholder="Skriv dit svar her..."></textarea></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="submit-section">
+    <p>Når du er færdig, klik nedenfor. Auto-rettede svar vises straks. <strong>Beståelseskrav: mindst 7/9 korrekte auto-svar og mindst 8/11 refleksionssvar besvaret.</strong> Refleksionssvar sendes til Discord til instruktørens bedømmelse.</p>
+    <button type="button" class="submit-btn" id="submit-btn" onclick="submitExam()">Aflevér eksamen</button>
+    <div id="webhook-status" class="webhook-status"></div>
+  </div>
+
+  </form>
+
+  <div id="result-box">
+    <h2>Eksamen afleveret ✓</h2>
+    <div class="score-big" id="score-display">—</div>
+    <div class="score-sub" id="score-sub-text"></div>
+    <div class="grade-bar"><div class="grade-fill" id="grade-fill" style="width:0%"></div></div>
+    <p id="grade-label" style="font-size:15px;font-weight:700;margin-top:4px;"></p>
+    <ul class="correct-items" id="answers-list" style="margin-top:20px;"></ul>
+  </div>
+
+</div>
+
+<script>
+const WEBHOOK_URL = "https://discord.com/api/webhooks/1477113977279483916/GmHSB_dIkiag4fsw8iyNoR_yias8h2KAwWFuLuOnGNymn0fQm7yQTOZCqN_E_WLDg2rK";
+
+const ANSWERS = {
+  q1: "b",
+  q2: "b",
+  q5: "b",
+  q7: "false",
+  q10: "b",
+  q12: "true",
+  q13: "b",
+  q16: "b",
+  q18: "b",
+};
+
+const OPEN_QUESTIONS = ["q3","q4","q6","q8","q9","q11","q14","q15","q17","q19","q20"];
+
+const LABELS = {
+  q1:  "Sp. 1 — Kontrol af kriminelt område alene",
+  q2:  "Sp. 2 — Magtanvendelse ved aktiv modstand",
+  q3:  "Sp. 3 — Første patrulje på skyderi (åbent)",
+  q4:  "Sp. 4 — Ordre du er uenig i (åbent)",
+  q5:  "Sp. 5 — Kommando ved gidseltagning",
+  q6:  "Sp. 6 — Kommunikationssvigt i felten (åbent)",
+  q7:  "Sp. 7 — Civilpatrulje med kun én markeret vogn",
+  q8:  "Sp. 8 — Hvem er sagshavende? (åbent)",
+  q9:  "Sp. 9 — Gave fra borger / korruption (åbent)",
+  q10: "Sp. 10 — Kollega behandler borger nedværdigende",
+  q11: "Sp. 11 — Etisk vurdering ved stofbesiddelse (åbent)",
+  q12: "Sp. 12 — Korruption og afskedigelse",
+  q13: "Sp. 13 — Anholdtes rettigheder ikke overholdt",
+  q14: "Sp. 14 — Sag forældet pga. inaktivitet (åbent)",
+  q15: "Sp. 15 — Procedure efter skudafgivelse (åbent)",
+  q16: "Sp. 16 — Ransagning uden kendelse",
+  q17: "Sp. 17 — Personlig refleksion fra første uge (åbent)",
+  q18: "Sp. 18 — Sigtet venter på dom, ikke personfarlig",
+  q19: "Sp. 19 — Beruset person i fare på gaden (åbent)",
+  q20: "Sp. 20 — Vigtigste lærdom fra grundforløbet (åbent)",
+};
+
+const OPTION_TEXTS = {
+  q1:  {a:"Kontrollere alene",b:"Afvente — kræver særligt uddannet personale, indsatsleder og NSK/PET",c:"Vente til to mand",d:"Rapportere og køre videre"},
+  q2:  {a:"Trække skydevåben",b:"Fysisk magt eller stav ved aktiv modstand",c:"Opgive anholdelsen",d:"Strømpistol øjeblikkeligt"},
+  q5:  {a:"Storm ind",b:"Afspær, forhandl, afvent indsatsleder",c:"Kontakt pressen",d:"Overlade til AKS og forlade stedet"},
+  q7:  {true:"Sandt",false:"Falsk"},
+  q10: {a:"Ignorere",b:"Gribe ind og/eller indberette til Rigspolitiet",c:"Tale privat, ikke indberette",d:"Lade borgeren klage selv"},
+  q12: {true:"Sandt",false:"Falsk"},
+  q13: {a:"Ingen fejl",b:"Fejl — krav på tidspunkt, årsag og advokat",c:"Kun krav ved personfarlig kriminalitet",d:"Kun relevant hvis sagen går i retten"},
+  q16: {a:"Intet problem",b:"Alvorlig fejl — kræver dommerkendelse eller forhåndsgodkendt øjemedskendelse",c:"Kun problem hvis der klages",d:"Fejl men beviser gyldige med korrekt rapport"},
+  q18: {a:"Varetægtsfængsles",b:"Fodlænke — bødestraf må ikke sendes før dom",c:"Løslades betingelsesløst",d:"Frihedsberøves i op til 14 dage"},
+};
+
+function getCheckboxValues(name) {
+  return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(e => e.value).sort();
+}
+function getRadioValue(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : null;
+}
+function arraysEqual(a, b) {
+  return JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+}
+function getAnswerText(qname, val) {
+  const map = OPTION_TEXTS[qname];
+  if (!map) return String(val);
+  if (Array.isArray(val)) return val.map(v => map[v] || v).join(", ");
+  return map[val] || String(val);
+}
+
+async function submitExam() {
+  const btn = document.getElementById("submit-btn");
+  const statusEl = document.getElementById("webhook-status");
+  btn.disabled = true;
+
+  let autoCorrect = 0;
+  const autoTotal = Object.keys(ANSWERS).length;
+  const autoResults = {};
+  const list = document.getElementById("answers-list");
+  list.innerHTML = "";
+
+  for (const [qname, correct] of Object.entries(ANSWERS)) {
+    let userAnswer, isCorrect;
+    if (Array.isArray(correct)) {
+      userAnswer = getCheckboxValues(qname);
+      isCorrect = arraysEqual(userAnswer, correct);
+    } else {
+      userAnswer = getRadioValue(qname);
+      isCorrect = (userAnswer === correct);
+    }
+    if (isCorrect) autoCorrect++;
+    autoResults[qname] = { isCorrect, userAnswer, correct };
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="${isCorrect ? 'correct-mark' : 'wrong-mark'}">${isCorrect ? '✓' : '✗'}</span>${LABELS[qname]}${!isCorrect ? ' <em style="color:#999;font-size:12px;">(Til gennemgang)</em>' : ''}`;
+    list.appendChild(li);
+  }
+
+  const openAnswers = {};
+  for (const qname of OPEN_QUESTIONS) {
+    const ta = document.querySelector(`textarea[name="${qname}"]`);
+    const val = ta ? ta.value.trim() : "";
+    openAnswers[qname] = val;
+    const hasContent = val.length > 10;
+    const li = document.createElement("li");
+    li.innerHTML = `<span style="color:#E65100;font-weight:700;margin-right:6px;">✎</span>${LABELS[qname]} — ${hasContent ? '<span style="color:#2E7D32">Besvaret</span>' : '<span style="color:#C62828">Ikke besvaret</span>'}`;
+    list.appendChild(li);
+  }
+
+  const PASS_THRESHOLD = 7;
+  const openAnswered = OPEN_QUESTIONS.filter(q => (openAnswers[q] || "").length > 10).length;
+  const allOpenAnswered = openAnswered >= 8;
+  const autoPassed = autoCorrect >= PASS_THRESHOLD;
+  const pct = Math.round((autoCorrect / autoTotal) * 100);
+  document.getElementById("score-display").textContent = autoCorrect + " / " + autoTotal;
+  document.getElementById("score-sub-text").textContent = "Auto-rettede spørgsmål (" + pct + "%). Refleksionssvar bedømmes af instruktøren.";
+  document.getElementById("grade-fill").style.width = pct + "%";
+  let grade;
+  if (!autoPassed) {
+    grade = "❌ Auto-del ikke bestået — kræver mindst 7/9";
+  } else if (!allOpenAnswered) {
+    grade = "⚠️ Auto-del bestået — men kun " + openAnswered + "/11 refleksioner besvaret (kræver min. 8)";
+  } else {
+    grade = autoCorrect === autoTotal ? "🏆 Auto-del: Alle korrekte — afventer refleksionsbedømmelse" : "✅ Auto-del bestået — afventer refleksionsbedømmelse";
+  }
+  document.getElementById("grade-label").textContent = grade;
+  const box = document.getElementById("result-box");
+  box.style.display = "block";
+  box.scrollIntoView({ behavior: "smooth" });
+
+  const webhookUrl = WEBHOOK_URL.trim();
+  if (!webhookUrl) { btn.disabled = false; return; }
+
+  statusEl.style.display = "block";
+  statusEl.className = "webhook-status webhook-sending";
+  statusEl.textContent = "⏳ Sender til Discord...";
+
+  const name = document.getElementById("stu-name").value || "Ukendt";
+  const kadId = document.getElementById("stu-id").value || "—";
+  const date = document.getElementById("stu-date").value || new Date().toLocaleDateString("da-DK");
+
+  const wrongLines = Object.entries(autoResults)
+    .filter(([, v]) => !v.isCorrect)
+    .map(([k, v]) => {
+      const given = (v.userAnswer === null || (Array.isArray(v.userAnswer) && v.userAnswer.length === 0))
+        ? "*(ikke besvaret)*" : getAnswerText(k, v.userAnswer);
+      const correct = getAnswerText(k, v.correct);
+      return "• **" + LABELS[k] + "**\n  Givet: " + given + "\n  Korrekt: " + correct;
+    });
+  let wrongText = wrongLines.length > 0 ? wrongLines.join("\n\n") : "Ingen fejl 🎉";
+  if (wrongText.length > 1800) wrongText = wrongText.slice(0, 1800) + "\n…*(afkortet)*";
+
+  const openFields = OPEN_QUESTIONS.map(q => {
+    const ans = openAnswers[q] || "*(ikke besvaret)*";
+    const preview = ans.length > 500 ? ans.slice(0, 500) + "…" : ans;
+    return { name: LABELS[q], value: preview, inline: false };
+  });
+
+  const autoEmoji = autoPassed ? "✅" : "❌";
+  const openEmoji = allOpenAnswered ? "✅" : "⚠️";
+  const color = (autoPassed && allOpenAnswered) ? 0x2E7D32 : 0xC62828;
+
+  const embed1 = {
+    title: "📋 Afsluttende Eksamen — " + name,
+    color: color,
+    fields: [
+      { name: "👤 PBU Studerende", value: name + " (" + kadId + ")", inline: true },
+      { name: "📅 Dato", value: date, inline: true },
+      { name: "\u200b", value: "\u200b", inline: true },
+      { name: "📊 Auto-score", value: "**" + autoCorrect + " / " + autoTotal + "** (" + pct + "%)", inline: true },
+      { name: autoEmoji + " Auto-del (min. 7/9)", value: autoPassed ? autoCorrect + "/9 ✓" : autoCorrect + "/9 — IKKE BESTÅET", inline: true },
+      { name: openEmoji + " Refleksioner (min. 8/11)", value: allOpenAnswered ? openAnswered + "/11 besvaret ✓" : openAnswered + "/11 besvaret ⚠️", inline: true },
+    ],
+    footer: { text: "PBU Afsluttende Eksamen — Praktisk Vurdering" }
+  };
+  const embed2 = {
+    title: "❌ Forkerte auto-svar (" + (wrongLines.length || 0) + " stk.)",
+    description: wrongText,
+    color: 0xE65100,
+  };
+  const embed3 = {
+    title: "✍️ Refleksionssvar — Manuel bedømmelse",
+    color: 0x4A148C,
+    fields: openFields.slice(0, 5),
+    footer: { text: "Del 1/3" }
+  };
+  const embed4 = {
+    title: "✍️ Refleksionssvar — Fortsat",
+    color: 0x4A148C,
+    fields: openFields.slice(5, 9),
+    footer: { text: "Del 2/3" }
+  };
+  const embed5 = {
+    title: "✍️ Refleksionssvar — Afslutning",
+    color: 0x4A148C,
+    fields: openFields.slice(9),
+    footer: { text: "Del 3/3 — Reager med 🟢 (bestået) eller 🔴 (ikke bestået)" }
+  };
+
+  try {
+    const r1 = await fetch(webhookUrl, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({username:"Afsluttende Eksamen", embeds:[embed1, embed2]}) });
+    await new Promise(r => setTimeout(r, 500));
+    const r2 = await fetch(webhookUrl, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({username:"Afsluttende Eksamen", embeds:[embed3, embed4, embed5]}) });
+    if (r1.ok && r2.ok) {
+      statusEl.className = "webhook-status webhook-ok";
+      statusEl.textContent = "✅ Sendt til Discord! Instruktøren bedømmer dine refleksionssvar.";
+    } else { throw new Error(); }
+  } catch {
+    statusEl.className = "webhook-status webhook-err";
+    statusEl.textContent = "❌ Fejl ved afsendelse. Kontrollér webhook-URL og prøv igen.";
+  }
+  btn.disabled = false;
+}
+
+document.getElementById("stu-date").valueAsDate = new Date();
+</script>
+</body>
+</html>
